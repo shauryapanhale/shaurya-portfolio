@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import ThemeProvider from "@/components/ui/ThemeProvider";
+import SmoothScroll from "@/components/ui/SmoothScroll";
+import Nav from "@/components/ui/Nav";
 import "./globals.css";
 
 const space = Space_Grotesk({
@@ -31,7 +33,12 @@ export default function RootLayout({
       className={`${space.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen bg-bg font-sans text-fg">
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <SmoothScroll>
+            <Nav />
+            {children}
+          </SmoothScroll>
+        </ThemeProvider>
       </body>
     </html>
   );
