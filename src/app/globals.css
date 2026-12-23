@@ -1,26 +1,70 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f6f8ff;
+  --surface: #ffffff;
+  --surface-2: #eaf0ff;
+  --fg: #0a1230;
+  --muted: #4a5780;
+  --line: rgba(31, 79, 255, 0.18);
+  --primary: #1f4fff;
+  --neon: #0089b8;
+  --hot: #d6246e;
+  --glow: 0 10px 40px rgba(31, 79, 255, 0.16);
+  --text-glow: none;
+}
+
+.dark {
+  --bg: #0f1526;
+  --surface: #171f37;
+  --surface-2: #1f2947;
+  --fg: #e6eaf5;
+  --muted: #98a4c4;
+  --line: rgba(124, 154, 235, 0.22);
+  --primary: #4c74e6;
+  --neon: #7cc4e4;
+  --hot: #e4668f;
+  --glow: 0 0 22px rgba(76, 116, 230, 0.2);
+  --text-glow: 0 0 12px rgba(124, 196, 228, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-neon: var(--neon);
+  --color-hot: var(--hot);
+  --font-sans: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.glow-box {
+  box-shadow: var(--glow);
+}
+
+.neon-text {
+  text-shadow: var(--text-glow);
 }
