@@ -3,6 +3,7 @@ import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import ThemeProvider from "@/components/ui/ThemeProvider";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Nav from "@/components/ui/Nav";
+import Interactions from "@/components/ui/Interactions";
 import "./globals.css";
 
 const space = Space_Grotesk({
@@ -36,6 +37,7 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScroll>
             <Nav />
+            <Interactions />
             {children}
           </SmoothScroll>
         </ThemeProvider>

@@ -72,13 +72,13 @@ export default function Hero() {
           className="mt-10 flex flex-wrap gap-4"
         >
           <a
-            href="#projects"
+            href="#projects" data-magnetic
             className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-white glow-box transition-transform hover:-translate-y-0.5"
           >
             View my work
           </a>
           <a
-            href={site.resume}
+            href={site.resume} data-magnetic
             download
             className="rounded-full border border-line px-7 py-3 text-sm font-medium text-fg transition-colors hover:border-primary hover:text-primary"
           >
