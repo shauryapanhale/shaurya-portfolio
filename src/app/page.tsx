@@ -2,6 +2,9 @@ import Section from "@/components/ui/Section";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
+import Skills from "@/components/sections/Skills";
+import Experience from "@/components/sections/Experience";
+import Achievements from "@/components/sections/Achievements";
 
 function Placeholder({ label, h = "h-64" }: { label: string; h?: string }) {
   return (
@@ -19,18 +22,9 @@ export default function Home() {
       <Hero />
       <About />
       <Projects />
-
-      <Section id="skills" eyebrow="03 / Stack" title="Skills">
-        <Placeholder label="skill groups" />
-      </Section>
-
-      <Section id="experience" eyebrow="04 / Journey" title="Experience and education">
-        <Placeholder label="timeline" h="h-96" />
-      </Section>
-
-      <Section id="achievements" eyebrow="05 / Recognition" title="Honours and achievements">
-        <Placeholder label="3 achievement cards" />
-      </Section>
+      <Skills />
+      <Experience />
+      <Achievements />
 
       <Section id="contact" eyebrow="06 / Contact" title="Let us talk">
         <Placeholder label="contact form + socials + resume" />
