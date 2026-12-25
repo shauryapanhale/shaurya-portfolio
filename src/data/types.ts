@@ -5,6 +5,8 @@ export type FeaturedProject = {
   role: string[];
   stack: string[];
   image: string;
+  width: number;
+  height: number;
   badge?: string;
 };
 

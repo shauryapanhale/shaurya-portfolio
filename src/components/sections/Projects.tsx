@@ -5,21 +5,62 @@ import Chip from "@/components/ui/Chip";
 import { featuredProjects, otherProjects } from "@/data/projects";
 import type { FeaturedProject } from "@/data/types";
 
+function BrowserShot({ p }: { p: FeaturedProject }) {
+  return (
+    <div className="w-full overflow-hidden rounded-xl border border-line bg-surface shadow-[0_28px_60px_-28px_rgba(10,18,48,0.55)]">
+      <div className="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2">
+        <span className="size-2.5 rounded-full bg-muted/40" />
+        <span className="size-2.5 rounded-full bg-muted/40" />
+        <span className="size-2.5 rounded-full bg-muted/40" />
+        <span className="ml-3 h-4 flex-1 rounded-full bg-surface-2" />
+      </div>
+      <Image
+        src={p.image}
+        alt={`${p.title} screenshot`}
+        width={p.width}
+        height={p.height}
+        sizes="(min-width: 768px) 600px, 100vw"
+        className="block h-auto w-full"
+      />
+    </div>
+  );
+}
+
+function PhoneShot({ p }: { p: FeaturedProject }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-line shadow-[0_28px_60px_-24px_rgba(10,18,48,0.6)]">
+      <Image
+        src={p.image}
+        alt={`${p.title} screenshot`}
+        width={p.width}
+        height={p.height}
+        sizes="260px"
+        className="block h-auto max-h-[460px] w-auto"
+      />
+    </div>
+  );
+}
+
 function FeaturedCard({ p, index }: { p: FeaturedProject; index: number }) {
+  const isPhone = p.height > p.width;
+  const flip = index % 2 === 1;
+
   return (
     <div className="md:sticky" style={{ top: `${88 + index * 20}px` }}>
-      <article className="grid overflow-hidden rounded-3xl border border-line bg-surface glow-box md:grid-cols-[1.15fr_1fr]">
-        <div className="relative aspect-[16/10] bg-surface-2 md:aspect-auto md:min-h-[440px]">
-          <Image
-            src={p.image}
-            alt={`${p.title} screenshot`}
-            fill
-            sizes="(min-width: 768px) 560px, 100vw"
-            className="object-cover object-top"
-          />
+      <article
+        className={`grid overflow-hidden rounded-3xl border border-line bg-surface glow-box ${
+          flip ? "md:grid-cols-[1fr_1.35fr]" : "md:grid-cols-[1.35fr_1fr]"
+        }`}
+      >
+        <div
+          className={`showcase-panel relative flex items-center justify-center p-6 sm:p-10 md:min-h-[480px] ${
+            flip ? "md:order-2" : ""
+          }`}
+        >
+          {isPhone ? <PhoneShot p={p} /> : <BrowserShot p={p} />}
         </div>
 
-        <div className="flex flex-col gap-5 p-6 sm:p-8">
+        <div className="flex flex-col justify-center gap-5 p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-neon neon-text">
               {String(index + 1).padStart(2, "0")} / Featured

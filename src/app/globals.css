@@ -68,3 +68,12 @@ body {
 .neon-text {
   text-shadow: var(--text-glow);
 }
+
+.showcase-panel {
+  background-color: var(--surface-2);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 68%),
+    linear-gradient(color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 55%, transparent) 1px, transparent 1px);
+  background-size: auto, 32px 32px, 32px 32px;
+}

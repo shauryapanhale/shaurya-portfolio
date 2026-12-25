@@ -13,6 +13,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Docker", "Railway", "Leaflet",
     ],
     image: "/images/projects/shipwise.jpg",
+    width: 1600,
+    height: 726,
   },
   {
     slug: "krishisat-ai",
@@ -26,6 +28,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Streamlit", "HTML", "CSS", "JavaScript",
     ],
     image: "/images/projects/krishisat.jpg",
+    width: 1600,
+    height: 726,
   },
   {
     slug: "stroll",
@@ -39,6 +43,8 @@ export const featuredProjects: FeaturedProject[] = [
       "Email Integration",
     ],
     image: "/images/projects/stroll.jpg",
+    width: 846,
+    height: 1600,
     badge: "1st place - Build with Gemini, GDG Pune",
   },
 ];
