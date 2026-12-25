@@ -42,9 +42,9 @@ export const featuredProjects: FeaturedProject[] = [
       "Computer Vision", "Video Analysis", "Geolocation", "Camera API",
       "Email Integration",
     ],
-    image: "/images/projects/stroll.jpg",
-    width: 846,
-    height: 1600,
+    image: "/images/projects/stroll-wide.jpg",
+    width: 1600,
+    height: 726,
     badge: "1st place - Build with Gemini, GDG Pune",
   },
 ];
