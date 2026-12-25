@@ -1,15 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { site } from "@/data/site";
 import Chip from "@/components/ui/Chip";
+import DeskSceneLoader from "@/components/three/DeskSceneLoader";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
   return (
-    <section className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-6 pb-20 pt-28 md:grid-cols-[1.2fr_0.8fr]">
+    <section className="relative mx-auto grid min-h-screen max-w-6xl items-center gap-12 px-6 pb-20 pt-28 md:grid-cols-2">
       <div>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -72,13 +72,15 @@ export default function Hero() {
           className="mt-10 flex flex-wrap gap-4"
         >
           <a
-            href="#projects" data-magnetic
+            href="#projects"
+            data-magnetic
             className="rounded-full bg-primary px-7 py-3 text-sm font-medium text-white glow-box transition-transform hover:-translate-y-0.5"
           >
             View my work
           </a>
           <a
-            href={site.resume} data-magnetic
+            href={site.resume}
+            data-magnetic
             download
             className="rounded-full border border-line px-7 py-3 text-sm font-medium text-fg transition-colors hover:border-primary hover:text-primary"
           >
@@ -91,19 +93,10 @@ export default function Hero() {
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.9, ease, delay: 0.3 }}
-        className="relative mx-auto w-full max-w-sm"
+        className="relative mx-auto w-full max-w-xl"
       >
         <div className="absolute -inset-4 -z-10 rounded-[2rem] bg-primary/20 blur-2xl" />
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line glow-box">
-          <Image
-            src={site.photo}
-            alt={`${site.name} portrait`}
-            fill
-            priority
-            sizes="(min-width: 768px) 380px, 80vw"
-            className="object-cover"
-          />
-        </div>
+        <DeskSceneLoader />
         <p className="mt-4 text-center font-mono text-xs text-muted">{site.location}</p>
       </motion.div>
 
