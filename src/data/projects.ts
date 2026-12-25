@@ -12,7 +12,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Scikit-learn", "SHAP", "PuLP/CBC", "PostgreSQL", "Redis", "Pandas",
       "Docker", "Railway", "Leaflet",
     ],
-    image: "/images/projects/shipwise.png",
+    image: "/images/projects/shipwise.jpg",
   },
   {
     slug: "krishisat-ai",
@@ -25,7 +25,7 @@ export const featuredProjects: FeaturedProject[] = [
       "XGBoost", "Scikit-learn", "K-Means", "FAO-56", "ERA5", "Pandas",
       "Streamlit", "HTML", "CSS", "JavaScript",
     ],
-    image: "/images/projects/krishisat.png",
+    image: "/images/projects/krishisat.jpg",
   },
   {
     slug: "stroll",
@@ -38,7 +38,7 @@ export const featuredProjects: FeaturedProject[] = [
       "Computer Vision", "Video Analysis", "Geolocation", "Camera API",
       "Email Integration",
     ],
-    image: "/images/projects/stroll.png",
+    image: "/images/projects/stroll.jpg",
     badge: "1st place - Build with Gemini, GDG Pune",
   },
 ];
