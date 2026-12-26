@@ -27,7 +27,7 @@ function Entry({ entry, index }: { entry: JourneyEntry; index: number }) {
         className="absolute left-4 top-6 z-10 flex size-9 -translate-x-1/2 items-center justify-center rounded-full border-2 border-primary bg-bg md:left-1/2"
         initial={{ scale: 0 }}
         whileInView={{ scale: 1 }}
-        viewport={{ once: true, margin: "-12% 0px" }}
+        viewport={{ once: false, margin: "-12% 0px" }}
         transition={{ type: "spring", stiffness: 300, damping: 18 }}
       >
         {entry.now ? (
@@ -40,7 +40,7 @@ function Entry({ entry, index }: { entry: JourneyEntry; index: number }) {
         className={left ? "md:col-start-1" : "md:col-start-2"}
         initial={{ opacity: 0, x: dx, rotate: rot, filter: "blur(8px)" }}
         whileInView={{ opacity: 1, x: 0, rotate: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, margin: "-12% 0px" }}
+        viewport={{ once: false, margin: "-12% 0px" }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
         <article className="glass rounded-3xl p-6">
@@ -103,7 +103,7 @@ export default function StoryTimeline() {
                   className="glass inline-block rounded-full px-5 py-2 font-mono text-xs uppercase tracking-[0.3em] text-neon"
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, margin: "-10% 0px" }}
+                  viewport={{ once: false, margin: "-10% 0px" }}
                   transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 >
                   {entry.chapter}

@@ -24,7 +24,7 @@ function HonourCard({ entry, index }: { entry: JourneyEntry; index: number }) {
       }`}
       initial={{ opacity: 0, y: reduce ? 0 : 90, scale: reduce ? 1 : 0.92 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, margin: "-10% 0px" }}
+      viewport={{ once: false, margin: "-10% 0px" }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className={flip ? "md:order-2" : "md:order-1"}>

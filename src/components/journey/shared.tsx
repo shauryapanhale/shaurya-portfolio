@@ -42,12 +42,16 @@ function fmt(stat: JourneyStat, n: number) {
 
 export function CountUp({ stat }: { stat: JourneyStat }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const inView = useInView(ref, { once: false, margin: "-15% 0px" });
   const reduce = useReducedMotion();
 
   useEffect(() => {
     const el = ref.current;
-    if (!inView || !el) return;
+    if (!el) return;
+    if (!inView) {
+      el.textContent = fmt(stat, 0);
+      return;
+    }
     if (reduce) {
       el.textContent = fmt(stat, stat.value);
       return;
@@ -73,7 +77,7 @@ const BURST = Array.from({ length: 18 }, (_, i) => {
 
 export function Burst({ className = "left-16 top-1/2" }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-20% 0px" });
+  const inView = useInView(ref, { once: false, margin: "-20% 0px" });
   const reduce = useReducedMotion();
   return (
     <div ref={ref} aria-hidden className={`pointer-events-none absolute ${className}`}>
@@ -86,7 +90,7 @@ export function Burst({ className = "left-16 top-1/2" }: { className?: string })
             animate={
               inView
                 ? { x: p.x, y: p.y, opacity: [0, 1, 0], scale: [0, 1.2, 0.6] }
-                : undefined
+                : { x: 0, y: 0, opacity: 0, scale: 0 }
             }
             transition={{ duration: 1.2, delay: 0.3, ease: "easeOut" }}
           />
