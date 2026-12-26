@@ -268,3 +268,28 @@ body {
     animation: none;
   }
 }
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit {
+  animation: orbit 80s linear infinite;
+}
+
+.orbit-rev {
+  animation: orbit 80s linear infinite reverse;
+}
+
+.orbit:hover,
+.orbit:hover .orbit-rev {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit,
+  .orbit-rev {
+    animation: none;
+  }
+}
