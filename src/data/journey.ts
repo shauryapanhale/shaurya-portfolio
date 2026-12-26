@@ -33,11 +33,11 @@ export const journey: JourneyEntry[] = [
     period: "Mar 2022 - Feb 2023",
     title: "10th, ICSE Board",
     org: "Gopalan National School",
-    description: "Completed ICSE Class 10 with 89.8%.",
+    description: "Completed ICSE Class 10 with 90%.",
     meta: "Bangalore, Karnataka",
     logo: "/images/journey/gopalan.png",
     logoInitials: "GNS",
-    stat: { value: 89.8, suffix: "%", decimals: 1 },
+    stat: { value: 90, suffix: "%" },
   },
   {
     id: "diploma",

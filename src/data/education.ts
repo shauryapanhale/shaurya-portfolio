@@ -18,7 +18,7 @@ export const education: TimelineItem[] = [
     title: "10th, ICSE Board",
     org: "Gopalan National School",
     period: "Mar 2022 - Feb 2023",
-    description: "89.8%",
+    description: "90%",
     meta: "Bangalore, Karnataka",
   },
 ];

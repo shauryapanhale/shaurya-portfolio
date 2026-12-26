@@ -3,19 +3,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f6f8ff;
-  --surface: #ffffff;
-  --surface-2: #eaf0ff;
+  --bg: #dce7ff;
+  --surface: #f1f6ff;
+  --surface-2: #c9daff;
   --fg: #0a1230;
-  --muted: #4a5780;
-  --line: rgba(31, 79, 255, 0.18);
+  --muted: #38477a;
+  --line: rgba(31, 79, 255, 0.26);
   --primary: #1f4fff;
   --neon: #0089b8;
   --hot: #d6246e;
   --glow: 0 10px 40px rgba(31, 79, 255, 0.16);
   --text-glow: none;
 
-  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-bg: rgba(255, 255, 255, 0.52);
   --glass-card-bg: rgba(255, 255, 255, 0.52);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-hi: rgba(255, 255, 255, 0.95);
@@ -28,7 +28,7 @@
   --lens-bg: rgba(255, 255, 255, 0.82);
   --lens-shadow: rgba(31, 79, 255, 0.18);
 
-  --blob-a: rgba(31, 79, 255, 0.24);
+  --blob-a: rgba(31, 79, 255, 0.30);
   --blob-b: rgba(0, 170, 210, 0.22);
   --blob-c: rgba(214, 36, 110, 0.14);
 }

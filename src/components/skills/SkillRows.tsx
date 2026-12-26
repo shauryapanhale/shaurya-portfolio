@@ -1,29 +1,18 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Reveal from "@/components/ui/Reveal";
 import { skills } from "@/data/skills";
 import type { SkillGroup } from "@/data/types";
 
 const TOTAL = new Set(skills.flatMap((g) => g.items)).size;
 
-function Row({ group, index }: { group: SkillGroup; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
+function Group({ group, index }: { group: SkillGroup; index: number }) {
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const dir = index % 2 === 0 ? 1 : -1;
-  const x = useTransform(
-    scrollYProgress,
-    [0, 1],
-    reduce ? ["0%", "0%"] : [dir > 0 ? "-14%" : "14%", dir > 0 ? "14%" : "-14%"],
-  );
-  const items = [...group.items, ...group.items, ...group.items];
-
   return (
-    <div ref={ref} className="py-4">
+    <div className="border-t border-line py-7">
       <Reveal>
-        <div className="mb-3 flex items-baseline gap-3">
+        <div className="mb-5 flex items-baseline gap-3">
           <span className="font-mono text-xs text-neon neon-text">
             {String(index + 1).padStart(2, "0")}
           </span>
@@ -31,18 +20,21 @@ function Row({ group, index }: { group: SkillGroup; index: number }) {
           <span className="font-mono text-xs text-muted">{group.items.length} tools</span>
         </div>
       </Reveal>
-      <div className="flex justify-center overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_6%,black_94%,transparent)]">
-        <motion.div style={{ x }} className="flex w-max gap-3 py-2">
-          {items.map((item, k) => (
-            <span
-              key={`${item}-${k}`}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2/70 px-5 py-2.5 text-sm transition duration-200 hover:-translate-y-1 hover:border-primary hover:text-primary hover:shadow-[var(--glow)]"
-            >
-              <span className="size-1.5 rounded-full bg-neon" />
-              {item}
-            </span>
-          ))}
-        </motion.div>
+      <div className="flex flex-wrap gap-3">
+        {group.items.map((item, k) => (
+          <motion.span
+            key={item}
+            initial={{ opacity: 0, scale: reduce ? 1 : 0.7, y: reduce ? 0 : 14 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: false, margin: "-40px" }}
+            transition={{ duration: 0.45, delay: Math.min(k, 12) * 0.035, ease: [0.22, 1, 0.36, 1] }}
+            whileHover={{ y: -4, scale: 1.05 }}
+            className="inline-flex cursor-default items-center gap-2 rounded-full border border-line bg-surface-2/70 px-5 py-2.5 text-sm font-medium text-fg transition-colors hover:border-primary hover:text-primary hover:shadow-[var(--glow)]"
+          >
+            <span className="size-1.5 rounded-full bg-neon" />
+            {item}
+          </motion.span>
+        ))}
       </div>
     </div>
   );
@@ -57,9 +49,9 @@ export default function SkillRows() {
           deployment.
         </p>
       </Reveal>
-      <div className="flex flex-col">
+      <div className="grid gap-x-14 lg:grid-cols-2">
         {skills.map((group, i) => (
-          <Row key={group.name} group={group} index={i} />
+          <Group key={group.name} group={group} index={i} />
         ))}
       </div>
     </div>
