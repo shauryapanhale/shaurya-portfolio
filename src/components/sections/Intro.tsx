@@ -36,6 +36,8 @@ const SCREEN_QUAD = {
   height: 0.4542,
 };
 
+type VideoWithFastSeek = HTMLVideoElement & { fastSeek?: (t: number) => void };
+
 function PinnedIntro() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -54,14 +56,19 @@ function PinnedIntro() {
 
   const lastEditorKey = useRef("");
   const lastTermKey = useRef(-1);
+  const latestProgress = useRef(0);
+  const rafHandle = useRef<number | null>(null);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  const updateVisuals = (p: number) => {
-    const vid = videoRef.current;
+  const renderFrame = () => {
+    rafHandle.current = null;
+    const p = latestProgress.current;
+
+    const vid = videoRef.current as VideoWithFastSeek | null;
     const stage = stageRef.current;
     const cue = cueRef.current;
     const veil = veilRef.current;
@@ -75,13 +82,19 @@ function PinnedIntro() {
 
     if (!stage || !codeEl || !loadEl || !editor || !term || !bar || !pctEl || !msg) return;
 
-    // 1. Scrub video frame smoothly across typing phase
-    if (vid && vid.duration) {
-      const vidProgress = clamp01(p / ENTER_P);
-      vid.currentTime = vidProgress * vid.duration;
+    // 1. High-Performance Non-Blocking Video Scrubbing
+    if (vid && vid.duration && !vid.seeking) {
+      const targetTime = clamp01(p / ENTER_P) * vid.duration;
+      if (Math.abs(vid.currentTime - targetTime) > 0.03) {
+        if (typeof vid.fastSeek === "function") {
+          vid.fastSeek(targetTime);
+        } else {
+          vid.currentTime = targetTime;
+        }
+      }
     }
 
-    // 2. Editor typing text sync (all 10 lines)
+    // 2. Code Editor Typing Sync
     const charCount = Math.round(SCRIPT.length * clamp01((p - 0.02) / (ENTER_P - 0.04)));
     const enterHit = p >= ENTER_P;
     const ek = `${charCount}${enterHit ? "e" : ""}`;
@@ -90,26 +103,26 @@ function PinnedIntro() {
       editor.innerHTML = editorHTML(charCount, enterHit);
     }
 
-    // 3. Terminal events
+    // 3. Terminal Events
     const tk = termKey(p);
     if (tk !== lastTermKey.current) {
       lastTermKey.current = tk;
       term.innerHTML = termHTML(p);
     }
 
-    // 4. Loading screen progress
+    // 4. Loading Screen Progress
     const loadPct = clamp01((p - 0.58) / 0.16);
     bar.style.width = `${(loadPct * 100).toFixed(1)}%`;
     pctEl.textContent = `${Math.round(loadPct * 100)}%`;
     const msgIdx = Math.min(LOAD_MESSAGES.length - 1, Math.floor(loadPct * LOAD_MESSAGES.length));
     msg.textContent = LOAD_MESSAGES[msgIdx];
 
-    // 5. Crossfade: Code Editor -> Loading Screen
+    // 5. Crossfade: Editor -> Loading Screen
     const toLoad = sm(clamp01((p - 0.58) / 0.03));
     codeEl.style.opacity = String(1 - toLoad);
     loadEl.style.opacity = String(toLoad);
 
-    // 6. Camera Zoom into monitor display
+    // 6. Camera Zoom: GPU accelerated scale
     const zoomProgress = sm(clamp01((p - 0.65) / 0.28));
     const targetCenterX = (SCREEN_QUAD.left + SCREEN_QUAD.width / 2) * 100;
     const targetCenterY = (SCREEN_QUAD.top + SCREEN_QUAD.height / 2) * 100;
@@ -120,36 +133,51 @@ function PinnedIntro() {
     stage.style.transformOrigin = `${targetCenterX}% ${targetCenterY}%`;
     stage.style.transform = `scale(${curScale})`;
 
-    // 7. Background transition veil to merge cleanly into the portfolio background
+    // 7. Background Transition Veil
     if (veil) {
       const veilAlpha = sm(clamp01((p - 0.88) / 0.12));
       veil.style.opacity = String(veilAlpha);
     }
 
-    // 8. Scroll cue fade out
+    // 8. Scroll Cue Fade
     if (cue) {
       cue.style.opacity = String(1 - sm(clamp01(p / 0.06)));
     }
   };
 
-  useMotionValueEvent(scrollYProgress, "change", updateVisuals);
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    latestProgress.current = v;
+    if (rafHandle.current === null) {
+      rafHandle.current = requestAnimationFrame(renderFrame);
+    }
+  });
 
   useEffect(() => {
-    updateVisuals(0);
+    latestProgress.current = 0;
+    renderFrame();
+    return () => {
+      if (rafHandle.current !== null) cancelAnimationFrame(rafHandle.current);
+    };
   }, []);
 
   return (
     <section ref={sectionRef} className="relative h-[320vh]">
-      <div className="sticky top-0 h-screen w-full overflow-hidden bg-bg">
-        {/* Zoomable Stage */}
-        <div ref={stageRef} className="relative h-full w-full will-change-transform">
+      <div className="sticky top-0 h-screen w-full overflow-hidden bg-[#0c1226]">
+        {/* Hardware-Accelerated Stage */}
+        <div
+          ref={stageRef}
+          className="relative h-full w-full will-change-transform"
+          style={{ transform: "translate3d(0, 0, 0)" }}
+        >
+          {/* Base Video Asset */}
           <video
             ref={videoRef}
             src="/videos/typing.mp4"
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ transform: "translate3d(0, 0, 0)" }}
           />
 
           {/* Active Monitor Display Area */}
@@ -160,6 +188,7 @@ function PinnedIntro() {
               top: `${SCREEN_QUAD.top * 100}%`,
               width: `${SCREEN_QUAD.width * 100}%`,
               height: `${SCREEN_QUAD.height * 100}%`,
+              transform: "translate3d(0, 0, 0)",
             }}
           >
             <div ref={codeBox} className="absolute inset-0 z-10 transition-opacity duration-150">

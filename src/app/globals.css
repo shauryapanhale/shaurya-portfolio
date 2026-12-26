@@ -15,22 +15,22 @@
   --glow: 0 10px 40px rgba(31, 79, 255, 0.16);
   --text-glow: none;
 
-  --glass-bg: rgba(255, 255, 255, 0.34);
-  --glass-card-bg: rgba(255, 255, 255, 0.46);
+  --glass-bg: rgba(255, 255, 255, 0.45);
+  --glass-card-bg: rgba(255, 255, 255, 0.52);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-hi: rgba(255, 255, 255, 0.95);
   --glass-lo: rgba(31, 79, 255, 0.14);
-  --glass-shadow: 0 10px 34px rgba(31, 79, 255, 0.14);
-  --glass-blur: 18px;
-  --glass-sat: 1.7;
-  --sheen-a: rgba(255, 255, 255, 0.55);
-  --sheen-b: rgba(255, 255, 255, 0.18);
-  --lens-bg: rgba(255, 255, 255, 0.78);
-  --lens-shadow: rgba(31, 79, 255, 0.2);
+  --glass-shadow: 0 8px 24px rgba(31, 79, 255, 0.12);
+  --glass-blur: 12px;
+  --glass-sat: 1.5;
+  --sheen-a: rgba(255, 255, 255, 0.5);
+  --sheen-b: rgba(255, 255, 255, 0.15);
+  --lens-bg: rgba(255, 255, 255, 0.82);
+  --lens-shadow: rgba(31, 79, 255, 0.18);
 
-  --blob-a: rgba(31, 79, 255, 0.3);
-  --blob-b: rgba(0, 170, 210, 0.28);
-  --blob-c: rgba(214, 36, 110, 0.16);
+  --blob-a: rgba(31, 79, 255, 0.24);
+  --blob-b: rgba(0, 170, 210, 0.22);
+  --blob-c: rgba(214, 36, 110, 0.14);
 }
 
 .dark {
@@ -46,22 +46,22 @@
   --glow: 0 0 22px rgba(76, 116, 230, 0.2);
   --text-glow: 0 0 12px rgba(124, 196, 228, 0.22);
 
-  --glass-bg: rgba(255, 255, 255, 0.07);
-  --glass-card-bg: rgba(255, 255, 255, 0.055);
-  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-card-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.18);
   --glass-hi: rgba(255, 255, 255, 0.32);
   --glass-lo: rgba(0, 0, 0, 0.4);
-  --glass-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  --glass-blur: 20px;
-  --glass-sat: 1.5;
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --glass-blur: 14px;
+  --glass-sat: 1.4;
   --sheen-a: rgba(255, 255, 255, 0.14);
-  --sheen-b: rgba(255, 255, 255, 0.05);
-  --lens-bg: rgba(255, 255, 255, 0.16);
+  --sheen-b: rgba(255, 255, 255, 0.04);
+  --lens-bg: rgba(255, 255, 255, 0.18);
   --lens-shadow: rgba(0, 0, 0, 0.35);
 
-  --blob-a: rgba(76, 116, 230, 0.38);
-  --blob-b: rgba(124, 196, 228, 0.2);
-  --blob-c: rgba(228, 102, 143, 0.2);
+  --blob-a: rgba(76, 116, 230, 0.32);
+  --blob-b: rgba(124, 196, 228, 0.18);
+  --blob-c: rgba(228, 102, 143, 0.18);
 }
 
 @theme inline {
@@ -116,41 +116,42 @@ body {
   z-index: -10;
   overflow: hidden;
   pointer-events: none;
+  transform: translate3d(0, 0, 0);
 }
 
 .ambient span {
   position: absolute;
   border-radius: 9999px;
   will-change: transform;
-  animation: drift 28s ease-in-out infinite alternate;
+  animation: drift 32s ease-in-out infinite alternate;
 }
 
 .blob-a {
-  width: 52vmax;
-  height: 52vmax;
-  left: -14vmax;
-  top: -12vmax;
+  width: 50vmax;
+  height: 50vmax;
+  left: -12vmax;
+  top: -10vmax;
   background: radial-gradient(closest-side, var(--blob-a), transparent);
 }
 
 .blob-b {
-  width: 46vmax;
-  height: 46vmax;
-  right: -12vmax;
-  top: 28vh;
+  width: 44vmax;
+  height: 44vmax;
+  right: -10vmax;
+  top: 30vh;
   background: radial-gradient(closest-side, var(--blob-b), transparent);
-  animation-duration: 34s;
-  animation-delay: -9s;
+  animation-duration: 38s;
+  animation-delay: -10s;
 }
 
 .blob-c {
-  width: 42vmax;
-  height: 42vmax;
-  left: 22vw;
-  bottom: -16vmax;
+  width: 40vmax;
+  height: 40vmax;
+  left: 20vw;
+  bottom: -14vmax;
   background: radial-gradient(closest-side, var(--blob-c), transparent);
-  animation-duration: 40s;
-  animation-delay: -18s;
+  animation-duration: 44s;
+  animation-delay: -20s;
 }
 
 @keyframes drift {
@@ -158,7 +159,7 @@ body {
     transform: translate3d(0, 0, 0) scale(1);
   }
   to {
-    transform: translate3d(7vmax, 5vmax, 0) scale(1.14);
+    transform: translate3d(6vmax, 4vmax, 0) scale(1.12);
   }
 }
 
@@ -170,6 +171,7 @@ body {
     border: 1px solid var(--glass-border);
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
     backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+    transform: translate3d(0, 0, 0);
   }
 
   .glass {
@@ -265,18 +267,4 @@ body {
   .ambient span {
     animation: none;
   }
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
-::view-transition-old(root) {
-  z-index: 1;
-}
-
-::view-transition-new(root) {
-  z-index: 2;
 }
