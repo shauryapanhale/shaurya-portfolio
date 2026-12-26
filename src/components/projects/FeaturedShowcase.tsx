@@ -2,135 +2,102 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import Chip from "@/components/ui/Chip";
 import { featuredProjects } from "@/data/projects";
+import { CASES } from "@/data/case-studies";
 import type { FeaturedProject } from "@/data/types";
 
 const N = featuredProjects.length;
-const MAX_STACK = 8;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-function Words({ text }: { text: string }) {
-  return (
-    <span className="flex flex-wrap gap-x-3">
-      {text.split(" ").map((w, k) => (
-        <span key={`${w}-${k}`} className="overflow-hidden pb-2">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "115%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: false, margin: "-10% 0px" }}
-            transition={{ duration: 0.7, delay: k * 0.09, ease: EASE }}
-          >
-            {w}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
-
-function Card({ p, i, last }: { p: FeaturedProject; i: number; last: boolean }) {
-  const wrap = useRef<HTMLDivElement>(null);
+function Tile({ p, i }: { p: FeaturedProject; i: number }) {
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end start"] });
-  const still = Boolean(reduce) || last;
-  const scale = useTransform(scrollYProgress, [0, 1], still ? [1, 1] : [1, 0.9]);
-  const dim = useTransform(scrollYProgress, [0, 1], still ? [1, 1] : [1, 0.6]);
-  const extra = p.stack.length - MAX_STACK;
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-40, 40]);
+  const cs = CASES[p.slug];
+  const shot = cs?.shots[0];
+  if (!cs || !shot) return null;
+
+  const phone = cs.kind === "phone";
+  const ink = phone ? "text-[#0a1230]" : "text-white";
+  const sub = phone ? "text-[#0a1230]/70" : "text-white/80";
 
   return (
-    <div ref={wrap} className={last ? "relative" : "relative pb-8 lg:h-[88vh] lg:pb-0"}>
-      <motion.div style={{ scale, opacity: dim, top: 112 + i * 20 }} className="origin-top lg:sticky">
-        <div className="relative overflow-hidden rounded-[2rem] p-[2px] shadow-2xl glow-box">
-          <div
-            aria-hidden
-            className="absolute -inset-full animate-[spin_7s_linear_infinite]"
-            style={{
-              background:
-                "conic-gradient(from 0deg, transparent 0 55%, var(--primary) 75%, var(--neon) 90%, transparent 100%)",
-            }}
-          />
-          <div className="relative grid gap-8 rounded-[calc(2rem-2px)] bg-surface p-6 sm:p-8 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:gap-10">
-            <motion.div
-              className="relative overflow-hidden rounded-2xl border border-line bg-surface-2"
-              initial={{ opacity: 0, y: 60, scale: 0.94, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-              viewport={{ once: false, margin: "-10% 0px" }}
-              transition={{ duration: 0.9, ease: EASE }}
-            >
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, clipPath: "inset(14% 10% 14% 10% round 2rem)" }}
+      whileInView={{ opacity: 1, clipPath: "inset(0% 0% 0% 0% round 2rem)" }}
+      viewport={{ once: false, margin: "-10% 0px" }}
+      transition={{ duration: 1, ease: EASE }}
+    >
+      <Link
+        href={`/work/${p.slug}/`}
+        aria-label={`View the ${p.title} project`}
+        className={`group relative block overflow-hidden rounded-[2rem] border border-line shadow-2xl glow-box ${
+          phone ? "aspect-[4/3] sm:aspect-[1600/726]" : "aspect-[1600/726]"
+        }`}
+        style={phone ? { background: "linear-gradient(135deg,#eaf0ff,#d8e2ff)" } : undefined}
+      >
+        {phone ? (
+          <>
+            <span aria-hidden className="absolute -left-10 top-1/3 size-72 rounded-full bg-[#6b8bff]/40 blur-3xl" />
+            <span aria-hidden className="absolute -right-10 bottom-0 size-72 rounded-full bg-[#b79cff]/40 blur-3xl" />
+            <motion.div style={{ y }} className="absolute right-[8%] top-[10%] h-[135%] sm:right-[14%]">
               <Image
-                src={p.image}
-                alt={`${p.title} screenshot`}
-                width={p.width}
-                height={p.height}
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="block h-auto w-full"
-              />
-              <motion.span
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/25 blur-md"
-                initial={{ x: "-100%" }}
-                whileInView={{ x: "450%" }}
-                viewport={{ once: false, margin: "-10% 0px" }}
-                transition={{ duration: 1.3, delay: 0.5, ease: "easeInOut" }}
+                src={shot.src}
+                alt={shot.alt}
+                width={shot.width}
+                height={shot.height}
+                className="h-full w-auto mix-blend-multiply transition-transform duration-700 group-hover:scale-105"
               />
             </motion.div>
+          </>
+        ) : (
+          <>
+            <motion.div style={{ y, scale: 1.18 }} className="absolute inset-0">
+              <Image
+                src={shot.src}
+                alt={shot.alt}
+                fill
+                sizes="(min-width: 1024px) 1152px, 100vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+            </motion.div>
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+          </>
+        )}
 
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-3 py-1 font-mono text-xs uppercase tracking-[0.25em] text-primary">
-                  <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2l3 7 7 .6-5.3 4.6L18.2 22 12 18.3 5.8 22l1.5-7.8L2 9.6 9 9z" />
-                  </svg>
-                  Featured
-                </span>
-                <span className="font-mono text-xs text-muted">
-                  {String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
-                </span>
-              </div>
-              {p.badge ? (
-                <span className="w-fit rounded-full border border-hot/50 bg-hot/10 px-3 py-1 font-mono text-xs text-hot">
-                  {p.badge}
-                </span>
-              ) : null}
-              <h3 className="text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl">
-                <Words text={p.title} />
-              </h3>
-              <p className="line-clamp-5 text-sm text-muted sm:text-base">{p.pitch}</p>
-              <div className="flex flex-wrap gap-2">
-                {p.role.map((r) => (
-                  <Chip key={r} tone="accent">{r}</Chip>
-                ))}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {p.stack.slice(0, MAX_STACK).map((s, k) => (
-                  <motion.span
-                    key={s}
-                    initial={{ opacity: 0, scale: 0.6 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: false, margin: "-10% 0px" }}
-                    transition={{ duration: 0.4, delay: 0.3 + k * 0.05, ease: EASE }}
-                  >
-                    <Chip>{s}</Chip>
-                  </motion.span>
-                ))}
-                {extra > 0 ? <Chip>{`+${extra} more`}</Chip> : null}
-              </div>
-            </div>
-          </div>
+        <div className={`absolute bottom-0 left-0 z-10 p-5 sm:p-8 lg:p-10 ${phone ? "max-w-[52%]" : "max-w-[80%]"}`}>
+          <p className={`font-mono text-xs uppercase tracking-[0.3em] ${sub}`}>
+            {String(i + 1).padStart(2, "0")} / {String(N).padStart(2, "0")}
+          </p>
+          <h3 className={`mt-2 text-3xl font-black tracking-tight sm:text-5xl lg:text-7xl ${ink}`}>{p.title}</h3>
+          <p className={`mt-3 hidden max-w-md text-sm sm:block sm:text-base ${sub}`}>{cs.tagline}</p>
+          {p.badge ? (
+            <span className="mt-3 inline-block rounded-full border border-hot/60 bg-hot/15 px-3 py-1 font-mono text-[11px] text-hot">
+              {p.badge}
+            </span>
+          ) : null}
         </div>
-      </motion.div>
-    </div>
+
+        <span className="absolute right-4 top-4 z-10 flex size-11 items-center justify-center rounded-full bg-white text-black shadow-lg transition duration-300 group-hover:scale-110 sm:right-8 sm:top-8 sm:size-14">
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </span>
+      </Link>
+    </motion.div>
   );
 }
 
 export default function FeaturedShowcase() {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col gap-8">
       {featuredProjects.map((p, i) => (
-        <Card key={p.slug} p={p} i={i} last={i === N - 1} />
+        <Tile key={p.slug} p={p} i={i} />
       ))}
     </div>
   );

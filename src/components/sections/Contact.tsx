@@ -91,9 +91,9 @@ export default function Contact() {
         </div>
       </Reveal>
 
-      <TreasureChest />
-
-      <div className="mx-auto mt-16 max-w-2xl">
+      <div className="grid items-center gap-12 lg:grid-cols-2">
+        <TreasureChest />
+        <div className="mx-auto w-full max-w-2xl">
         <Reveal>
           <p className="mb-4 text-center font-mono text-xs uppercase tracking-[0.25em] text-muted">
             Or send a message right here
@@ -172,6 +172,7 @@ export default function Contact() {
             )}
           </div>
         </Reveal>
+      </div>
       </div>
     </Section>
   );
