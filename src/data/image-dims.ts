@@ -1,1 +1,1 @@
-export const STROLL_PHONE = { width: 846, height: 1600 };
+export const STROLL_PHONE = { width: 793, height: 1500 };

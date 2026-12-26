@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 import Chip from "@/components/ui/Chip";
+import PhoneStage from "@/components/work/PhoneStage";
 import Reveal from "@/components/ui/Reveal";
 import type { CaseStudy, Shot } from "@/data/case-studies";
 import type { FeaturedProject } from "@/data/types";
@@ -15,20 +16,8 @@ const VIEW = { once: false, margin: "-10% 0px" } as const;
 function Frame({ shot, phone, priority }: { shot: Shot; phone: boolean; priority?: boolean }) {
   if (phone) {
     return (
-      <div
-        className="relative flex justify-center overflow-hidden rounded-[2rem] border border-line px-6 py-10"
-        style={{ background: "linear-gradient(135deg,#eaf0ff,#d8e2ff)" }}
-      >
-        <span aria-hidden className="absolute -left-10 top-1/4 size-72 rounded-full bg-[#6b8bff]/40 blur-3xl" />
-        <span aria-hidden className="absolute -right-10 bottom-0 size-72 rounded-full bg-[#b79cff]/40 blur-3xl" />
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          priority={priority}
-          className="relative h-[min(72vh,680px)] w-auto mix-blend-multiply"
-        />
+      <div className="relative h-[min(78vh,720px)] min-h-[420px] w-full overflow-hidden rounded-[2rem] border border-line">
+        <PhoneStage shot={shot} />
       </div>
     );
   }

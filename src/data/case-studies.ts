@@ -95,6 +95,6 @@ export const CASES: Record<string, CaseStudy> = {
       { label: "Where", value: "Pune Metro" },
     ],
     builtWith: ["Google Gemini API", "Firebase", "JavaScript", "Computer Vision"],
-    shots: [{ src: "/images/projects/stroll-phone.jpg", width: STROLL_PHONE.width, height: STROLL_PHONE.height, alt: "Stroll app home screen" }],
+    shots: [{ src: "/images/projects/stroll-phone.png", width: STROLL_PHONE.width, height: STROLL_PHONE.height, alt: "Stroll app home screen" }],
   },
 };
