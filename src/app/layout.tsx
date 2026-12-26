@@ -33,7 +33,12 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${space.variable} ${jetbrains.variable}`}
     >
-      <body className="min-h-screen bg-bg font-sans text-fg">
+      <body className="min-h-screen font-sans text-fg">
+        <div aria-hidden className="ambient">
+          <span className="blob-a" />
+          <span className="blob-b" />
+          <span className="blob-c" />
+        </div>
         <ThemeProvider>
           <SmoothScroll>
             <Nav />
