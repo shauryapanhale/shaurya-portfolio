@@ -101,6 +101,8 @@ export const journey: JourneyEntry[] = [
     description:
       "Secured 4th rank in the Integrated B.Tech degree programme at MIT World Peace University, Pune, for strong academic performance and consistent dedication.",
     stat: { prefix: "Rank ", value: 4 },
+    photo: "/images/journey/convocation.png",
+    photoCaption: "Convocation - MIT-WPU",
   },
   {
     id: "gdg",

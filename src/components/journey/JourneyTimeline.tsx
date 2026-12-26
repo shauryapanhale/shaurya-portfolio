@@ -213,15 +213,18 @@ function Entry({ entry, index }: { entry: JourneyEntry; index: number }) {
   );
 }
 
+const ROWS = journey.map((entry, index) => ({
+  entry,
+  index,
+  showChapter: journey[index - 1]?.chapter !== entry.chapter,
+}));
+
 export default function JourneyTimeline() {
   const wrap = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: wrap, offset: ["start 75%", "end 55%"] });
   const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.3 });
 
-  let entryIndex = -1;
-  let lastChapter = "";
-
-  return (
+return (
     <section className="mx-auto max-w-6xl px-6 pb-28 pt-16">
       <div ref={wrap} className="relative">
         <div
@@ -234,10 +237,7 @@ export default function JourneyTimeline() {
           className="absolute bottom-0 left-4 top-0 w-[3px] origin-top -translate-x-1/2 rounded-full bg-primary shadow-[var(--glow)] md:left-1/2"
         />
         <ol className="relative">
-          {journey.map((entry) => {
-            const showChapter = entry.chapter !== lastChapter;
-            lastChapter = entry.chapter;
-            entryIndex += 1;
+          {ROWS.map(({ entry, index, showChapter }) => {
             return (
               <Fragment key={entry.id}>
                 {showChapter ? (
@@ -253,7 +253,7 @@ export default function JourneyTimeline() {
                     </motion.span>
                   </li>
                 ) : null}
-                <Entry entry={entry} index={entryIndex} />
+                <Entry entry={entry} index={index} />
               </Fragment>
             );
           })}
