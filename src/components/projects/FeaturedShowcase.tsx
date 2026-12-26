@@ -18,6 +18,28 @@ const N = featuredProjects.length;
 const F = 0.06;
 const MAX_STACK = 6;
 
+function keys(i: number, enter: number, hold: number, exit: number): [number[], number[]] {
+  const a = i / N;
+  const b = (i + 1) / N;
+  const input: number[] = [];
+  const output: number[] = [];
+  if (i === 0) {
+    input.push(0);
+    output.push(hold);
+  } else {
+    input.push(a - F, a);
+    output.push(enter, hold);
+  }
+  if (i === N - 1) {
+    input.push(1);
+    output.push(hold);
+  } else {
+    input.push(b - F, b);
+    output.push(hold, exit);
+  }
+  return [input, output];
+}
+
 function Details({ p, index }: { p: FeaturedProject; index: number }) {
   const extra = p.stack.length - MAX_STACK;
   return (
@@ -58,17 +80,17 @@ function Layer({
   i: number;
   progress: MotionValue<number>;
 }) {
-  const a = i / N;
-  const b = (i + 1) / N;
-  const first = i === 0;
-  const last = i === N - 1;
-  const range = [a - F, a, b - F, b];
+  const [oi, oo] = keys(i, 0, 1, 0);
+  const [si, so] = keys(i, 0.72, 1, 1.15);
+  const [yi, yo] = keys(i, 24, 0, -18);
+  const [xi, xo] = keys(i, 12, 0, 8);
+  const [ti, to] = keys(i, 60, 0, -60);
 
-  const opacity = useTransform(progress, range, [first ? 1 : 0, 1, 1, last ? 1 : 0]);
-  const scale = useTransform(progress, range, [first ? 1 : 0.72, 1, 1, last ? 1 : 1.15]);
-  const rotateY = useTransform(progress, range, [first ? 0 : 24, 0, 0, last ? 0 : -18]);
-  const rotateX = useTransform(progress, range, [first ? 0 : 12, 0, 0, last ? 0 : 8]);
-  const textY = useTransform(progress, range, [first ? 0 : 60, 0, 0, last ? 0 : -60]);
+  const opacity = useTransform(progress, oi, oo);
+  const scale = useTransform(progress, si, so);
+  const rotateY = useTransform(progress, yi, yo);
+  const rotateX = useTransform(progress, xi, xo);
+  const textY = useTransform(progress, ti, to);
 
   return (
     <motion.div
@@ -99,15 +121,8 @@ function Layer({
 }
 
 function Dot({ i, progress }: { i: number; progress: MotionValue<number> }) {
-  const a = i / N;
-  const b = (i + 1) / N;
-  const first = i === 0;
-  const last = i === N - 1;
-  const opacity = useTransform(
-    progress,
-    [a - F, a, b - F, b],
-    [first ? 1 : 0.25, 1, 1, last ? 1 : 0.25],
-  );
+  const [di, dout] = keys(i, 0.25, 1, 0.25);
+  const opacity = useTransform(progress, di, dout);
   return <motion.span style={{ opacity }} className="block h-8 w-1 rounded-full bg-primary" />;
 }
 
