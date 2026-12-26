@@ -1,39 +1,47 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import ThemeToggle from "@/components/ui/ThemeToggle";
 import Glass from "@/components/ui/Glass";
 import { NAV_LINKS } from "@/lib/nav";
 
 export default function Nav() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState<string | null>(null);
+  const [sectionActive, setSectionActive] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const { scrollYProgress, scrollY } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 24, mass: 0.2 });
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    if (y < 300) setActive(null);
+    if (isHome && y < 300) setSectionActive(null);
   });
 
   useEffect(() => {
-    const els = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    if (!isHome) return;
+    const els = NAV_LINKS.filter((l) => l.href.startsWith("/#"))
+      .map((l) => document.getElementById(l.id))
+      .filter((el): el is HTMLElement => el !== null);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
-          if (en.isIntersecting) setActive(en.target.id);
+          if (en.isIntersecting) setSectionActive(en.target.id);
         });
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [isHome]);
 
+  const pageActive = NAV_LINKS.find((l) => l.href === pathname)?.id ?? null;
+  const active = isHome ? sectionActive : pageActive;
   const shown = hovered ?? active;
+  const hrefFor = (href: string) => (isHome && href.startsWith("/#") ? href.slice(1) : href);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
@@ -44,20 +52,20 @@ export default function Nav() {
             className="absolute inset-x-8 bottom-[3px] h-[2px] origin-left rounded-full bg-primary"
           />
           <nav className="flex h-14 items-center justify-between pl-6 pr-2">
-            <motion.a
-              href="#top"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.95 }}
-              className="font-mono text-sm font-semibold tracking-widest text-fg"
-            >
-              SP<span className="text-neon neon-text">/</span>
-            </motion.a>
+            <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                href={isHome ? "#top" : "/"}
+                className="font-mono text-sm font-semibold tracking-widest text-fg"
+              >
+                SP<span className="text-neon neon-text">/</span>
+              </Link>
+            </motion.div>
 
             <ul className="hidden items-center gap-1 md:flex" onMouseLeave={() => setHovered(null)}>
               {NAV_LINKS.map((l) => (
                 <li key={l.id} onMouseEnter={() => setHovered(l.id)}>
-                  <a
-                    href={`#${l.id}`}
+                  <Link
+                    href={hrefFor(l.href)}
                     className={`relative block rounded-full px-4 py-2 text-sm transition-colors ${
                       shown === l.id ? "text-fg" : "text-muted"
                     }`}
@@ -77,7 +85,7 @@ export default function Nav() {
                         transition={{ type: "spring", stiffness: 420, damping: 34 }}
                       />
                     )}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -116,15 +124,15 @@ export default function Nav() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i + 0.1 }}
                 >
-                  <a
-                    href={`#${l.id}`}
+                  <Link
+                    href={hrefFor(l.href)}
                     onClick={() => setOpen(false)}
                     className={`block rounded-xl px-3 py-3 text-base hover:bg-primary/10 ${
                       active === l.id ? "text-primary" : "text-fg"
                     }`}
                   >
                     {l.label}
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </motion.ul>
