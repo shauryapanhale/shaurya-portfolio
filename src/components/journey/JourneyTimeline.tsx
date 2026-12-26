@@ -139,7 +139,7 @@ function Polaroid({ entry, tilt }: { entry: JourneyEntry; tilt: string }) {
           src={entry.photo}
           alt={entry.photoCaption ?? entry.title}
           sizes="(min-width: 768px) 380px, 90vw"
-          className="object-cover"
+          className="object-cover object-[50%_25%]"
         />
       </div>
       {entry.photoCaption ? (

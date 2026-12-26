@@ -62,7 +62,7 @@ export const journey: JourneyEntry[] = [
     description:
       "Helped run the hackathon at MIT-WPU, Pune: event planning, team coordination, and on-ground operations so participating teams could work smoothly.",
     meta: "Pune, Maharashtra",
-    photo: "/images/journey/ignisia.jpg",
+    photo: "/images/journey/ignisia.jpeg",
     photoCaption: "Ignisia AI Hackathon 2026",
   },
   {
@@ -75,7 +75,7 @@ export const journey: JourneyEntry[] = [
     description:
       "As leader of Team ShipWise, cleared two rounds of MIT-WPU's internal selection for Smart India Hackathon 2026. Built together with Rutav Mehta, Sanika Deshmukh, Shriya Sabnis, Gargi Yekhande, and Gayatri Swami.",
     stat: { prefix: "Top ", value: 100, suffix: " of 550 teams" },
-    photo: "/images/journey/sih.jpg",
+    photo: "/images/journey/sih.jpeg",
     photoCaption: "Team ShipWise, SIH 2026",
   },
   {
@@ -88,7 +88,7 @@ export const journey: JourneyEntry[] = [
     description:
       "Coordinated a technology and innovation project exhibition at MIT-WPU, Pune: event planning, team management, venue and logistics coordination, participant communication, and on-ground execution.",
     meta: "Pune, Maharashtra",
-    photo: "/images/journey/incubex.jpg",
+    photo: "/images/journey/incubex.jpeg",
     photoCaption: "Incubex'26",
   },
   {
@@ -101,7 +101,7 @@ export const journey: JourneyEntry[] = [
     description:
       "Secured 4th rank in the Integrated B.Tech degree programme at MIT World Peace University, Pune, for strong academic performance and consistent dedication.",
     stat: { prefix: "Rank ", value: 4 },
-    photo: "/images/journey/convocation.png",
+    photo: "/images/journey/convocation.jpeg",
     photoCaption: "Convocation - MIT-WPU",
   },
   {
@@ -115,7 +115,7 @@ export const journey: JourneyEntry[] = [
       "Won 1st place out of 180+ teams (350+ participants) with Stroll, a Gemini-powered community app that rates the walkability of metro station entrances for wheelchair users, people with low vision, and senior citizens. Built with Sanika Deshmukh and Nakshatra Kakani, and presented at Metro Bhavan.",
     stat: { prefix: "INR ", value: 25000 },
     celebrate: true,
-    photo: "/images/journey/gdg.jpg",
+    photo: "/images/journey/gdg.jpeg",
     photoCaption: "GDG Pune - Build with Gemini",
   },
   {
