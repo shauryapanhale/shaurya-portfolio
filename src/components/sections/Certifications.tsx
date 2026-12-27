@@ -1,10 +1,10 @@
 import Section from "@/components/ui/Section";
-import CertWall from "@/components/certs/CertWall";
+import CertGallery from "@/components/certs/CertGallery";
 
 export default function Certifications() {
   return (
     <Section id="certifications" eyebrow="06 / Credentials" title="Certifications">
-      <CertWall />
+      <CertGallery />
     </Section>
   );
 }

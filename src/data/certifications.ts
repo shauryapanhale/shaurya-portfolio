@@ -16,6 +16,7 @@ export type Certificate = {
   visual: IssuerVisual;
   link?: string;
   credentialId?: string;
+  extra?: IssuerVisual[];
 };
 
 export const CATEGORY_COLOR: Record<Category, string> = {
@@ -27,6 +28,8 @@ export const CATEGORY_COLOR: Record<Category, string> = {
 };
 
 const MIT: IssuerVisual = { kind: "logo", src: "/images/journey/mitwpu.png", initials: "MIT" };
+const AVINYA: IssuerVisual = { kind: "logo", src: "/images/issuers/avinya.png", initials: "AV" };
+const IGNISIA: IssuerVisual = { kind: "logo", src: "/images/issuers/ignisia.png", initials: "IG" };
 const LI = "https://www.linkedin.com/in/shaurya-panhale/overlay/Certifications/";
 const PID = "/treasury/?profileId=ACoAAFdLYlUBR9F-Mi1EfONpF6GTCTOkX4uAZ9Y";
 
@@ -50,7 +53,7 @@ export const certificates: Certificate[] = [
     issued: "Sep 2026",
     image: "/images/certificates/sih.jpeg",
     skills: ["Back-End Web Development"],
-    visual: { kind: "text", text: "SIH", color: "#ff9933" },
+    visual: { kind: "logo", src: "/images/issuers/sih.png", initials: "SIH" },
     link: LI + "1371152443" + PID,
   },
   {
@@ -61,7 +64,7 @@ export const certificates: Certificate[] = [
     issued: "Jul 2026",
     image: "/images/certificates/isro-hackathon.jpeg",
     skills: ["Back-End Web Development", "Satellite Imagery"],
-    visual: { kind: "text", text: "ISRO", color: "#0b3d91" },
+    visual: { kind: "logo", src: "/images/issuers/isro.png", initials: "ISRO" },
     link: LI + "1370721362" + PID,
   },
   {
@@ -73,6 +76,7 @@ export const certificates: Certificate[] = [
     image: "/images/certificates/vishwanova.jpeg",
     skills: ["Back-End Web Development", "Machine Learning"],
     visual: MIT,
+    extra: [AVINYA],
     link: LI + "1369556897" + PID,
   },
   {
@@ -82,6 +86,7 @@ export const certificates: Certificate[] = [
     category: "Appreciation",
     issued: "Apr 2026",
     image: "/images/certificates/ignisia.jpeg",
+    extra: [IGNISIA],
     skills: [],
     visual: MIT,
   },

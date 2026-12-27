@@ -1,4 +1,4 @@
-import Intro from "@/components/sections/Intro";
+import IntroHero from "@/components/sections/IntroHero";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
@@ -10,7 +10,7 @@ import Contact from "@/components/sections/Contact";
 export default function Home() {
   return (
     <main id="top">
-      <Intro />
+      <IntroHero />
       <About />
       <Projects />
       <Skills />
