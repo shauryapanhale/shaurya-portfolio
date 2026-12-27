@@ -34,6 +34,11 @@ export default function RootLayout({
       className={`${space.variable} ${jetbrains.variable}`}
     >
       <body className="min-h-screen font-sans text-fg">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "if(location.pathname==='/')document.documentElement.dataset.intro='zoom'",
+          }}
+        />
         <div aria-hidden className="ambient">
           <span className="blob-a" />
           <span className="blob-b" />

@@ -46,7 +46,7 @@ export default function Nav() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <div className="mx-auto max-w-5xl">
-        <Glass refract className="pointer-events-auto rounded-full">
+        <Glass refract className="nav-pill pointer-events-auto rounded-full">
           <motion.div
             style={{ scaleX: progress }}
             className="absolute inset-x-8 bottom-[3px] h-[2px] origin-left rounded-full bg-primary"
@@ -107,6 +107,9 @@ export default function Nav() {
             </div>
           </nav>
         </Glass>
+        <div className="intro-toggle fixed right-4 top-4 z-50 sm:right-6 sm:top-5">
+          <ThemeToggle />
+        </div>
 
         <AnimatePresence>
           {open && (

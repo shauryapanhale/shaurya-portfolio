@@ -293,3 +293,28 @@ body {
     animation: none;
   }
 }
+.room-night { opacity: 0; transition: opacity 900ms ease; }
+html.dark .room-night { opacity: 1; }
+
+
+@keyframes role-cycle {
+  0%, 20% { transform: translateY(0); }
+  25%, 45% { transform: translateY(calc(var(--rh, 40px) * -1)); }
+  50%, 70% { transform: translateY(calc(var(--rh, 40px) * -2)); }
+  75%, 95% { transform: translateY(calc(var(--rh, 40px) * -3)); }
+  100% { transform: translateY(calc(var(--rh, 40px) * -4)); }
+}
+.role-cycle { animation: role-cycle 10s ease-in-out infinite; }
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow { animation: float-y 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .role-cycle, .float-slow { animation: none; }
+}
+
+.nav-pill { transition: opacity 500ms ease, transform 500ms ease; }
+html[data-intro="zoom"] .nav-pill { opacity: 0; transform: translateY(-16px); pointer-events: none !important; }
+.intro-toggle { opacity: 0; pointer-events: none; transition: opacity 400ms ease; }
+html[data-intro="zoom"] .intro-toggle { opacity: 1; pointer-events: auto; }
