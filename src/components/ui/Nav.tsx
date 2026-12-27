@@ -66,7 +66,7 @@ export default function Nav() {
                 <li key={l.id} onMouseEnter={() => setHovered(l.id)}>
                   <Link
                     href={hrefFor(l.href)}
-                    className={`relative block rounded-full px-4 py-2 text-sm transition-colors ${
+                    className={`relative block rounded-full px-3 py-2 text-sm transition-colors ${
                       shown === l.id ? "text-fg" : "text-muted"
                     }`}
                   >

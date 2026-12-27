@@ -74,7 +74,7 @@ export default function Contact() {
   }
 
   return (
-    <Section id="contact" eyebrow="06 / Contact" title="Let us talk">
+    <Section id="contact" eyebrow="07 / Contact" title="Let us talk">
       <Reveal>
         <div className="mb-6 flex flex-col items-center gap-5 text-center">
           <span className="inline-flex w-fit items-center gap-2 rounded-full border border-line bg-surface/70 px-4 py-1.5 font-mono text-xs text-muted">
