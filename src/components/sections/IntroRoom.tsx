@@ -30,24 +30,32 @@ function useReducedMotion() {
   );
 }
 
+const DESKTOP_MQ = "(min-width: 768px) and (min-height: 500px)";
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+
 function RoomImgs({ cls }: { cls: string }) {
   return (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={ROOM.day} alt="" draggable={false} decoding="async" className={cls} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={ROOM.night}
-        alt=""
-        draggable={false}
-        decoding="async"
-        fetchPriority="high"
-        className={`${cls} room-night`}
-      />
+      <picture>
+        <source media={DESKTOP_MQ} srcSet={ROOM.day} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={BLANK} alt="" draggable={false} decoding="async" className={cls} />
+      </picture>
+      <picture>
+        <source media={DESKTOP_MQ} srcSet={ROOM.night} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={BLANK}
+          alt=""
+          draggable={false}
+          decoding="async"
+          fetchPriority="high"
+          className={`${cls} room-night`}
+        />
+      </picture>
     </>
   );
 }
-
 function RoleCycle({ h, cls }: { h: number; cls: string }) {
   const list = [...site.roles, site.roles[0]];
   return (
@@ -342,6 +350,8 @@ function Pinned() {
     const stage = stageRef.current;
     measure();
     lastIntro.current = "";
+    raf.current = null;
+    tiltRaf.current = null;
     latest.current = scrollYProgress.get();
     render();
 
@@ -372,7 +382,9 @@ function Pinned() {
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("mouseleave", onLeave);
       if (raf.current !== null) cancelAnimationFrame(raf.current);
+      raf.current = null;
       if (tiltRaf.current !== null) cancelAnimationFrame(tiltRaf.current);
+      tiltRaf.current = null;
       delete document.documentElement.dataset.intro;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -456,8 +468,53 @@ function Pinned() {
   );
 }
 
+function useDesktop() {
+  return useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia(DESKTOP_MQ);
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia(DESKTOP_MQ).matches,
+    () => true,
+  );
+}
+
+function PhoneHero() {
+  return (
+    <section className="relative flex min-h-svh items-center justify-center overflow-hidden pb-16 pt-28">
+      <div aria-hidden className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-primary/25 blur-3xl" />
+      <div aria-hidden className="absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-primary/20 blur-3xl" />
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-[0.06]"
+        style={{
+          backgroundImage:
+            "linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div className="relative z-10 w-full">
+        <MobileHero />
+      </div>
+    </section>
+  );
+}
+
 export default function IntroRoom() {
   const reduce = useReducedMotion();
-  if (reduce) return <StaticHero />;
-  return <Pinned />;
+  const desktop = useDesktop();
+
+  useEffect(() => {
+    if (!desktop) document.documentElement.dataset.intro = "done";
+  }, [desktop]);
+
+  return (
+    <>
+      <div className="intro-desktop">{desktop ? reduce ? <StaticHero /> : <Pinned /> : null}</div>
+      <div className="intro-phone">
+        <PhoneHero />
+      </div>
+    </>
+  );
 }
