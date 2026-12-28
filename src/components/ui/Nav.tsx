@@ -51,7 +51,7 @@ export default function Nav() {
             style={{ scaleX: progress }}
             className="absolute inset-x-8 bottom-[3px] h-[2px] origin-left rounded-full bg-primary"
           />
-          <nav className="flex h-14 items-center justify-between pl-6 pr-2">
+          <nav className="flex h-14 items-center justify-between gap-2 pl-6 pr-2 max-md:h-12 max-md:pl-4 max-md:pr-1.5">
             <motion.div whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.95 }}>
               <Link
                 href={isHome ? "#top" : "/"}
@@ -90,7 +90,7 @@ export default function Nav() {
               ))}
             </ul>
 
-            <div className="flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-3 max-md:gap-2">
               <ThemeToggle />
               <motion.button
                 type="button"

@@ -333,3 +333,8 @@ html.dark .scr-glow { opacity: 1; }
   .intro-desktop { display: none; }
   .intro-phone { display: block; }
 }
+
+/* phone-clip: stop sideways overflow from stretching the fixed top bar on phones */
+@media (max-width: 767px) {
+  html, body { overflow-x: clip; }
+}
