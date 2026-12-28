@@ -230,7 +230,9 @@ function StaticHero() {
 function Pinned() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  const tiltRef = useRef<HTMLDivElement>(null);
   const worldRef = useRef<HTMLDivElement>(null);
+  const blurRef = useRef<HTMLDivElement>(null);
   const cueRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
 
@@ -238,11 +240,35 @@ function Pinned() {
   const latest = useRef(0);
   const raf = useRef<number | null>(null);
   const lastIntro = useRef("");
+  const tgt = useRef({ x: 0, y: 0 });
+  const cur = useRef({ x: 0, y: 0 });
+  const tiltRaf = useRef<number | null>(null);
+  const hasPointer = useRef(false);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
+
+  const applyTilt = (now: number = 0) => {
+    tiltRaf.current = null;
+    const el = tiltRef.current;
+    if (!el) return;
+    const a = 1 - sm(clamp01(latest.current / 0.5));
+    if (!hasPointer.current) {
+      tgt.current = { x: Math.sin(now / 2300) * 0.6, y: Math.cos(now / 3100) * 0.35 };
+    }
+    const c = cur.current;
+    const t = tgt.current;
+    c.x += (t.x - c.x) * 0.07;
+    c.y += (t.y - c.y) * 0.07;
+    el.style.transform = `perspective(1400px) rotateY(${(c.x * 3.5 * a).toFixed(3)}deg) rotateX(${(-c.y * 2.5 * a).toFixed(3)}deg) translate3d(${(-c.x * 30 * a).toFixed(2)}px, ${(-c.y * 18 * a).toFixed(2)}px, 0) scale(${(1 + 0.07 * a).toFixed(4)})`;
+    if (a > 0.01) tiltRaf.current = requestAnimationFrame(applyTilt);
+  };
+
+  const scheduleTilt = () => {
+    if (tiltRaf.current === null) tiltRaf.current = requestAnimationFrame(applyTilt);
+  };
 
   const measure = () => {
     const stage = stageRef.current;
@@ -286,6 +312,7 @@ function Pinned() {
     const z = sm(clamp01(p / 0.74));
     world.style.transform = `translate3d(${(g.tx * z).toFixed(2)}px, ${(g.ty * z).toFixed(2)}px, 0) scale(${(1 + (g.S - 1) * z).toFixed(4)})`;
 
+    if (blurRef.current) blurRef.current.style.filter = `blur(${(0.6 * (1 - z)).toFixed(2)}px)`;
     if (cueRef.current) cueRef.current.style.opacity = String(1 - sm(clamp01(p / 0.1)));
 
     const h = sm(clamp01((p - 0.62) / 0.14));
@@ -299,6 +326,7 @@ function Pinned() {
       lastIntro.current = phase;
       document.documentElement.dataset.intro = phase;
     }
+    scheduleTilt();
   };
 
   const schedule = () => {
@@ -311,42 +339,84 @@ function Pinned() {
   });
 
   useEffect(() => {
+    const stage = stageRef.current;
     measure();
+    lastIntro.current = "";
     latest.current = scrollYProgress.get();
     render();
+
     const onResize = () => {
       measure();
       schedule();
     };
+    const onMove = (e: PointerEvent) => {
+      hasPointer.current = true;
+      if (!stage) return;
+      const r = stage.getBoundingClientRect();
+      tgt.current = {
+        x: ((e.clientX - r.left) / r.width - 0.5) * 2,
+        y: ((e.clientY - r.top) / r.height - 0.5) * 2,
+      };
+      scheduleTilt();
+    };
+    const onLeave = () => {
+      tgt.current = { x: 0, y: 0 };
+      scheduleTilt();
+    };
+
     window.addEventListener("resize", onResize);
+    window.addEventListener("pointermove", onMove);
+    document.documentElement.addEventListener("mouseleave", onLeave);
     return () => {
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointermove", onMove);
+      document.documentElement.removeEventListener("mouseleave", onLeave);
       if (raf.current !== null) cancelAnimationFrame(raf.current);
+      if (tiltRaf.current !== null) cancelAnimationFrame(tiltRaf.current);
       delete document.documentElement.dataset.intro;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const m = ROOM.monitor;
+  const cx = m.left + m.width / 2;
+  const cy = m.top + m.height / 2;
 
   return (
     <section ref={sectionRef} className="relative h-[230svh]">
       <div ref={stageRef} className="sticky top-0 h-dvh w-full overflow-hidden bg-[#0b1020]">
-        <div ref={worldRef} className="absolute will-change-transform">
-          <RoomImgs cls="absolute inset-0 h-full w-full select-none" />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute overflow-hidden"
-            style={{
-              left: `${m.left * 100}%`,
-              top: `${m.top * 100}%`,
-              width: `${m.width * 100}%`,
-              height: `${m.height * 100}%`,
-              boxShadow: "0 0 60px 12px rgba(120,170,255,0.18)",
-            }}
-          >
-            <div style={{ width: RW, height: RH, transform: "scale(var(--k, 0.25))", transformOrigin: "top left" }}>
-              <ScreenHero interactive={false} clip />
+        <div ref={tiltRef} className="absolute inset-0 will-change-transform">
+          <div ref={worldRef} className="absolute will-change-transform">
+            <RoomImgs cls="absolute inset-0 h-full w-full select-none" />
+
+            <div
+              aria-hidden
+              className="scr-glow absolute"
+              style={{
+                left: `${(cx - m.width * 1.1) * 100}%`,
+                top: `${(cy - m.height * 1.3) * 100}%`,
+                width: `${m.width * 2.2 * 100}%`,
+                height: `${m.height * 2.6 * 100}%`,
+              }}
+            />
+
+            <div
+              aria-hidden
+              className="scr-wrap pointer-events-none absolute"
+              style={{
+                left: `${m.left * 100}%`,
+                top: `${m.top * 100}%`,
+                width: `${m.width * 100}%`,
+                height: `${m.height * 100}%`,
+              }}
+            >
+              <div ref={blurRef} className="h-full w-full overflow-hidden">
+                <div style={{ width: RW, height: RH, transform: "scale(var(--k, 0.25))", transformOrigin: "top left" }}>
+                  <ScreenHero interactive={false} clip />
+                </div>
+              </div>
+              <div className="scr-glare absolute inset-0" />
+              <div className="scr-rim absolute inset-0" />
             </div>
           </div>
         </div>
